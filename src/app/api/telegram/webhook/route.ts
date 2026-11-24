@@ -236,6 +236,17 @@ async function handleTextMessage(msg: NonNullable<TelegramUpdate['message']>) {
     return;
   }
 
+  if (rawText.startsWith('/about') || rawText.startsWith('/help')) {
+    await setUserState(chatId, 'idle');
+    const aboutText = `🌸 <b>About Aman Care (አማን ኬር)</b>\n\nA confidential, judgment-free reproductive health assistant and counseling platform designed for secondary and university students in Ethiopia.\n\n${dict.privacyNotice}\n\n${dict.mainMenuTitle}`;
+    await sendMessage({
+      chat_id: chatId,
+      text: aboutText,
+      reply_markup: getMainMenuKeyboard(lang),
+    });
+    return;
+  }
+
   if (rawText.startsWith('/menu')) {
     await setUserState(chatId, 'idle');
     await sendMessage({
