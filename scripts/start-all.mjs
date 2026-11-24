@@ -1,21 +1,30 @@
 import { spawn } from 'child_process';
+import fs from 'fs';
 import path from 'path';
 
 console.log('====================================================');
-console.log('🌸  Aman Care (አማን ኬር) — Local Telegram Bot Runner');
+console.log('🌸  Aman Care (አማን ኬር) — High-Speed Bot Runner');
 console.log('====================================================\n');
 
-// 1. Start Next.js development server
-console.log('▶ Starting local Next.js server...');
 const isWindows = process.platform === 'win32';
 const npmCmd = isWindows ? 'npm.cmd' : 'npm';
 
-const nextServer = spawn(npmCmd, ['run', 'dev'], {
+// Use production mode if built (10x faster response time than dev mode)
+const isBuilt = fs.existsSync(path.resolve(process.cwd(), '.next', 'BUILD_ID'));
+const runCommand = isBuilt ? 'start' : 'dev';
+
+if (isBuilt) {
+  console.log('⚡ Running in OPTIMIZED PRODUCTION MODE for fastest response speed.');
+} else {
+  console.log('▶ Running in development mode (run "npm run build" for max speed).');
+}
+
+const nextServer = spawn(npmCmd, ['run', runCommand], {
   stdio: 'inherit',
   shell: true,
 });
 
-// Wait 4 seconds for Next.js to bind to port 3000 before starting polling
+// Wait 3.5 seconds for server to bind before starting poller
 setTimeout(() => {
   console.log('\n▶ Connecting to Telegram Bot...');
   const poller = spawn('node', ['scripts/poll-bot.mjs'], {
@@ -28,7 +37,7 @@ setTimeout(() => {
     nextServer.kill();
     process.exit(code || 0);
   });
-}, 4000);
+}, 3500);
 
 process.on('SIGINT', () => {
   console.log('\nStopping Aman Care Bot...');

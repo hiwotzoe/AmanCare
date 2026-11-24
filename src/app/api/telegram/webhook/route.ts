@@ -285,7 +285,7 @@ async function handleTextMessage(msg: NonNullable<TelegramUpdate['message']>) {
   // - NO mention of human counselor review
   // - NO "Question Submitted Anonymously!" confirmation message
   if (session.state === 'awaiting_ai_question') {
-    await sendChatAction(chatId, 'typing');
+    sendChatAction(chatId, 'typing').catch(() => {});
     await setUserState(chatId, 'idle');
 
     const aiAnswer = await generateHealthResponse(rawText, lang);
@@ -330,7 +330,7 @@ async function handleTextMessage(msg: NonNullable<TelegramUpdate['message']>) {
   }
 
   // Default: If user is idle and sends a health question directly in chat
-  await sendChatAction(chatId, 'typing');
+  sendChatAction(chatId, 'typing').catch(() => {});
 
   const aiAnswer = await generateHealthResponse(rawText, lang);
 

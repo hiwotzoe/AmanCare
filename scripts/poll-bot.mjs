@@ -23,7 +23,7 @@ if (!token || token.includes('your_telegram')) {
   process.exit(1);
 }
 
-const LOCAL_WEBHOOK_URL = process.env.LOCAL_WEBHOOK_URL || 'http://localhost:3000/api/telegram/webhook';
+const LOCAL_WEBHOOK_URL = process.env.LOCAL_WEBHOOK_URL || 'http://127.0.0.1:3000/api/telegram/webhook';
 const API_BASE = `https://api.telegram.org/bot${token}`;
 
 console.log('🤖 Aman Care Telegram Local Polling Runner');
